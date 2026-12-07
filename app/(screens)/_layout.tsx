@@ -50,28 +50,18 @@ export default function ScreenLayout() {
               headerShadowVisible: false,
             }}
           >
-            <Stack.Protected guard={!user}>
-              <Stack.Screen
-                options={{
-                  headerShown: false,
-                }}
-                name="on-boarding"
-              />
-              <Stack.Screen
-                options={{
-                  headerShown: false,
-                }}
-                name="(auth)"
-              />
-            </Stack.Protected>
-            <Stack.Protected guard={!!user}>
-              <Stack.Screen
-                options={{
-                  headerShown: false,
-                }}
-                name="(default)"
-              />
-            </Stack.Protected>
+            <Stack.Screen
+              options={{
+                headerShown: false,
+              }}
+              name="(auth)"
+            />
+            <Stack.Screen
+              options={{
+                headerShown: false,
+              }}
+              name="(default)"
+            />
           </Stack>
           <OfflineModal />
           <OtpAlert />

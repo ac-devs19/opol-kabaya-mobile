@@ -19,7 +19,7 @@ export default function News() {
   const { primary } = useAppColors();
 
   const getNews = async ({ pageParam }: { pageParam: number }) => {
-    const { data } = await axios.get("https://occ.edu.ph/api/mobile/news", {
+    const { data } = await axios.get(`${process.env.EXPO_PUBLIC_NEWS_URL}`, {
       params: {
         page: pageParam,
       },

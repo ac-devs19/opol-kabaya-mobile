@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Text } from "@/components/ui/text";
 import OtpInput from "@/components/otp-input";
 import axios from "@/api/axios";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useMutation } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { useOtpTimer } from "@/hooks/useOtpTimer";
@@ -59,6 +59,7 @@ export default function OtpVerification() {
     onSuccess: async () => {
       await getUser();
       resetTimer();
+      router.replace("/home");
     },
     onError: (error: any) => {
       const serverErrors = error?.response?.data?.errors;

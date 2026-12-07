@@ -11,7 +11,7 @@ import { setToken } from "@/services/auth-storage";
 import { useMutation } from "@tanstack/react-query";
 import MPin from "@/components/mpin";
 import { useEffect, useState } from "react";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 
 export default function CreatePin() {
   const { email } = useLocalSearchParams();
@@ -59,7 +59,11 @@ export default function CreatePin() {
       });
 
       await setToken(response.data.token);
+    },
+
+    onSuccess: async () => {
       await getUser();
+      router.replace("/home");
     },
 
     onError: (error: any) => {

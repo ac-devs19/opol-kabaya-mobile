@@ -102,7 +102,7 @@ export default function Home() {
     queryKey: ["home-news"],
 
     queryFn: async () => {
-      const { data } = await axios.get("https://occ.edu.ph/api/mobile/news");
+      const { data } = await axios.get(`${process.env.EXPO_PUBLIC_NEWS_URL}`);
 
       return data;
     },
@@ -202,7 +202,7 @@ export default function Home() {
               <View className="flex-row items-center">
                 <View className="flex-1 pr-2">
                   <Text className="font-quicksand-medium text-sm text-primary-foreground/75">
-                    Welcome back
+                    {user ? "Welcome back" : "Welcome"}
                   </Text>
                   <Text className="mt-1 font-quicksand-bold text-xl text-primary-foreground">
                     {greeting},
@@ -224,7 +224,8 @@ export default function Home() {
               </View>
             </View>
           </View>
-          {user?.is_verified !== 1 &&
+          {user &&
+            user?.is_verified !== 1 &&
             user?.latest_verification?.status !== "Approved" && (
               <View className="px-6">
                 <View

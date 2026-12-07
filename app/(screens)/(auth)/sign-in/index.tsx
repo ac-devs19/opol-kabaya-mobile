@@ -132,6 +132,7 @@ export default function SignIn() {
               label="Create an account"
               variant="secondary"
             />
+            {/* <Button onPress={handleLoginGuest} label="Continue as Guest" /> */}
           </View>
         </View>
       </SafeAreaView>

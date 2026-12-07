@@ -27,7 +27,7 @@ export default function Article() {
 
   const getArticle = async () => {
     const { data } = await axios.get(
-      `https://occ.edu.ph/api/mobile/news/article/${id}`,
+      `${process.env.EXPO_PUBLIC_NEWS_URL}/article/${id}`,
     );
 
     return data;

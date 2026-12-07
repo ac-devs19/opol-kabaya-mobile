@@ -15,6 +15,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { cn } from "@/lib/utils";
 import AppLogo from "@/components/app-logo";
 import * as Application from "expo-application";
+import Button from "@/components/button";
 
 export default function Account() {
   const { user } = useAuth();
@@ -54,32 +55,36 @@ export default function Account() {
                 </View>
               )}
             </View>
-            <Text className="mt-5 text-center font-quicksand-bold text-2xl">
-              {user?.first_name} {user?.last_name}
-            </Text>
-            <Text className="mt-1 font-quicksand-medium text-sm text-muted-foreground">
-              {user?.id_number}
-            </Text>
-            <View className="mt-3 flex-row items-center rounded-full bg-secondary px-3 py-1.5">
-              <View
-                className={cn(
-                  "mr-2 size-2 rounded-full",
-                  user?.is_verified === 0
-                    ? "bg-orange-500"
-                    : user?.is_verified === 1
-                      ? "bg-green-500"
-                      : "bg-red-500",
-                )}
-              />
+            {user && (
+              <>
+                <Text className="mt-5 text-center font-quicksand-bold text-2xl">
+                  {user?.first_name} {user?.last_name}
+                </Text>
+                <Text className="mt-1 font-quicksand-medium text-sm text-muted-foreground">
+                  {user?.id_number}
+                </Text>
+                <View className="mt-3 flex-row items-center rounded-full bg-secondary px-3 py-1.5">
+                  <View
+                    className={cn(
+                      "mr-2 size-2 rounded-full",
+                      user?.is_verified === 0
+                        ? "bg-orange-500"
+                        : user?.is_verified === 1
+                          ? "bg-green-500"
+                          : "bg-red-500",
+                    )}
+                  />
 
-              <Text className="font-quicksand-semibold text-xs text-muted-foreground">
-                {user?.is_verified === 0
-                  ? "Semi Verified"
-                  : user?.is_verified === 1
-                    ? "Fully Verified"
-                    : "Not Verified"}
-              </Text>
-            </View>
+                  <Text className="font-quicksand-semibold text-xs text-muted-foreground">
+                    {user?.is_verified === 0
+                      ? "Semi Verified"
+                      : user?.is_verified === 1
+                        ? "Fully Verified"
+                        : "Not Verified"}
+                  </Text>
+                </View>
+              </>
+            )}
           </View>
           <View className="mt-9">
             <View className="overflow-hidden rounded-3xl border border-border bg-card">

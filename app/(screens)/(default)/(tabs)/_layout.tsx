@@ -1,7 +1,7 @@
 import TabBar from "@/components/tab-bar";
 import { Button as Btn } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { Tabs } from "expo-router";
+import { router, Tabs } from "expo-router";
 import { LogOut } from "lucide-react-native";
 import React, { useCallback, useMemo, useRef } from "react";
 import { View } from "react-native";
@@ -18,7 +18,7 @@ import { Text } from "@/components/ui/text";
 import Button from "@/components/button";
 
 export default function TabsLayout() {
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
   const { card, primary } = useAppColors();
   const bottomSheetModalRef = useRef<BottomSheetModal>(null);
   const snapPoints = useMemo(() => ["50%"], []);
@@ -90,14 +90,20 @@ export default function TabsLayout() {
           options={{
             headerRight: () => (
               <View className="pr-4">
-                <Btn
-                  onPress={handleOpen}
-                  variant="ghost"
-                  size="icon"
-                  className="rounded-full"
-                >
-                  <Icon as={LogOut} size={24} strokeWidth={1.5} />
-                </Btn>
+                {user ? (
+                  <Btn
+                    onPress={handleOpen}
+                    variant="ghost"
+                    size="icon"
+                    className="rounded-full"
+                  >
+                    <Icon as={LogOut} size={24} strokeWidth={1.5} />
+                  </Btn>
+                ) : (
+                  <Btn onPress={() => router.push('/sign-in')} variant="link">
+                    <Text className="font-quicksand-semibold">Login</Text>
+                  </Btn>
+                )}
               </View>
             ),
             headerTitle: "Account",

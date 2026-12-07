@@ -1,13 +1,11 @@
 import React, { useMemo, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import {
   Bell,
   CheckCircle2,
   ChevronRight,
   CreditCard,
-  FileCheck2,
   Megaphone,
   ShieldCheck,
   UserRoundCheck,

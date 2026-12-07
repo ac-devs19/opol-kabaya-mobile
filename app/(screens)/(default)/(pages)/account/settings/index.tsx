@@ -10,6 +10,7 @@ import {
   ScanFace,
   ShieldCheck,
   User,
+  Trash2,
 } from "lucide-react-native";
 import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
 import { Switch } from "@/components/ui/switch";
@@ -413,6 +414,31 @@ export default function Settings() {
                       className="text-muted-foreground"
                     />
                   </View>
+                }
+                showDivider={false}
+              />
+            </View>
+
+            {/* ACCOUNT ACTIONS */}
+            <Text className="mb-3 px-1 font-quicksand-bold text-lg">
+              Account
+            </Text>
+
+            <View className="mb-7 overflow-hidden rounded-3xl border border-destructive/20 bg-card">
+              <SettingItem
+                icon={Trash2}
+                title="Delete Account"
+                description="Request permanent deletion of your account and personal data"
+                onPress={() =>
+                  router.navigate("/account/settings/account/delete-account")
+                }
+                right={
+                  <Icon
+                    as={ChevronRight}
+                    size={19}
+                    strokeWidth={1.7}
+                    className="text-destructive"
+                  />
                 }
                 showDivider={false}
               />

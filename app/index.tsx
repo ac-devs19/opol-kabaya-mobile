@@ -55,10 +55,6 @@ export default function Index() {
         </View>
       )}
     </SafeAreaView>
-  ) : !user ? (
-    <Redirect href="/on-boarding" />
-  ) : user.user_session.required_password === 1 ? (
-    <Redirect href="/login" />
   ) : (
     <Redirect href="/home" />
   );

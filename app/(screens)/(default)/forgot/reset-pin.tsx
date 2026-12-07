@@ -56,7 +56,7 @@ export default function ResetPin() {
       await getUser();
     },
     onSuccess: () => {
-      router.replace("/login");
+      router.replace("/home");
     },
     onError: (error: any) => {
       const serverErrors = error?.response?.data?.errors;

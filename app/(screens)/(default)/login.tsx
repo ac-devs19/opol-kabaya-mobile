@@ -54,6 +54,15 @@ export default function Login() {
     },
   });
 
+  const handleLogout = async () => {
+    try {
+      await logout();
+      router.replace("/sign-in");
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   const onSubmit = (data: FormSchema) => {
     if (handleLogin.isPending) return;
     handleLogin.mutate(data);
@@ -185,7 +194,7 @@ export default function Login() {
               <View className="items-end">
                 <TouchableOpacity
                   activeOpacity={0.7}
-                  onPress={logout}
+                  onPress={handleLogout}
                   disabled={isLoading}
                 >
                   <Text className="font-quicksand-bold text-primary text-sm">
